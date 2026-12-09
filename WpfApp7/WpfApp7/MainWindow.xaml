@@ -1,0 +1,49 @@
+﻿<Window x:Class="WpfApp7.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:WpfApp7.Models"
+        xmlns:converters="clr-namespace:WpfApp7.Converters"
+        Title="Температурный монитор" Height="400" Width="700"
+        Language="ru-RU">
+    <Window.Resources>
+        <models:TemperatureSensor x:Key="sensor"/>
+        <converters:CelsiusToFahrenheitConverter x:Key="fahrenheitConverter"/>
+        <converters:TemperatureColorConverter x:Key="colorConverter"/>
+    </Window.Resources>
+    <Window.DataContext>
+        <Binding Source="{StaticResource sensor}"/>
+    </Window.DataContext>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Форма -->
+        <StackPanel Grid.Column="0" Margin="5">
+            <Label>Название датчика</Label>
+            <TextBox Text="{Binding SensorName, UpdateSourceTrigger=PropertyChanged}"/>
+            <Label>Температура (в °F)</Label>
+            <TextBox Text="{Binding Temperature, Converter={StaticResource fahrenheitConverter}, UpdateSourceTrigger=PropertyChanged}"/>
+            <Label>Минимум (в °C)</Label>
+            <TextBox Text="{Binding Minimum, UpdateSourceTrigger=PropertyChanged}"/>
+            <Label>Максимум (в °C)</Label>
+            <TextBox Text="{Binding Maximum, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+
+        <!-- Карточка -->
+        <StackPanel Grid.Column="1" Margin="5">
+            <Label>Датчик:</Label>
+            <TextBlock Text="{Binding SensorName}"/>
+            <Label>Температура:</Label>
+            <TextBlock Text="{Binding Temperature, StringFormat={}{0:F1} °C}"
+                       Foreground="{Binding IsNormal, Converter={StaticResource colorConverter}}"/>
+            <Label>Минимум:</Label>
+            <TextBlock Text="{Binding Minimum, StringFormat={}{0:F1} °C}"/>
+            <Label>Максимум:</Label>
+            <TextBlock Text="{Binding Maximum, StringFormat={}{0:F1} °C}"/>
+            <Label>В норме:</Label>
+            <TextBlock Text="{Binding IsNormal}"/>
+        </StackPanel>
+    </Grid>
+</Window>
